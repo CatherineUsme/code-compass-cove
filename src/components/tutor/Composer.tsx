@@ -37,6 +37,7 @@ export function Composer({
           <textarea
             id="tutor-input"
             rows={1}
+            maxLength={6000}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={onKeyDown}

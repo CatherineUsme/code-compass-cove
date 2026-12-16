@@ -206,7 +206,7 @@ export function MessageItem({
         <div className="flex flex-wrap items-center gap-2">
           <RuleTag rule={reply.rule} />
         </div>
-        <p className="text-xs text-blue-900/60">Explicación generada con IA</p>
+        <p className="text-xs text-blue-900/60">{reply.model ? `Respuesta de OpenRouter · ${reply.model}` : "Explicación simulada localmente"}</p>
       </div>
     </div>
   );

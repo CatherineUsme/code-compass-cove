@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { freeModelsOptions } from "@/lib/openrouter-query";
 import { TutorApp } from "@/components/tutor/TutorApp";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(freeModelsOptions),
   head: () => ({
     meta: [
       { title: "CodeMentor IA — Tutor de programación responsable" },

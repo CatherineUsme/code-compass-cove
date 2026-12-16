@@ -32,6 +32,7 @@ export interface TutorReply {
   code?: string;
   source?: SourceRef;
   category?: HighImpactCategory;
+  model?: string;
 }
 
 export interface Analysis {
