@@ -1,4 +1,11 @@
 import { z } from "zod";
+import type { TutorReply } from "./tutor-engine";
+
+/** Only safety blocks and deterministic, unbiased study routes bypass the model.
+ * A missing entry in the demo knowledge base is not a safety block. */
+export function requiresLocalReply(reply: TutorReply): boolean {
+  return reply.kind === "high-impact" || reply.kind === "neutral-route";
+}
 
 export const DEFAULT_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free";
 export interface FreeModel { id: string; name: string }

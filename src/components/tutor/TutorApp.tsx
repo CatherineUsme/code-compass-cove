@@ -3,7 +3,7 @@ import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { sendChat } from "@/lib/openrouter.functions";
 import { freeModelsOptions } from "@/lib/openrouter-query";
-import { DEFAULT_MODEL, chatInputSchema, type ChatInput } from "@/lib/openrouter";
+import { DEFAULT_MODEL, chatInputSchema, requiresLocalReply, type ChatInput } from "@/lib/openrouter";
 import { analyzeMessage } from "@/lib/tutor-engine";
 import {
   loadConsent, loadSessions, newId, saveConsent, saveSessions, titleFrom,
@@ -59,7 +59,7 @@ export function TutorApp() {
   const send = async (raw: string, retry = false) => {
     if (!consent || sending.current || !raw.trim()) return;
     const analysis = analyzeMessage(raw);
-    const localReply = ["high-impact", "neutral-route", "honest-error"].includes(analysis.reply.kind);
+    const localReply = requiresLocalReply(analysis.reply);
     if (raw.length > 6000) return;
     sending.current = true;
     setChatError(null);
@@ -82,7 +82,7 @@ export function TutorApp() {
     const minimumLoading = new Promise<void>(resolve => window.setTimeout(resolve, 1200));
     try {
       const history = (active?.messages ?? []).flatMap<ChatInput["history"][number]>(m => {
-        if (m.role === "student" && ["answer", "info"].includes(analyzeMessage(m.text).reply.kind)) return [{ role: "user" as const, content: m.text }];
+        if (m.role === "student" && !requiresLocalReply(analyzeMessage(m.text).reply)) return [{ role: "user" as const, content: m.text }];
         if (m.role === "tutor" && m.reply.model) return [{ role: "assistant" as const, content: m.reply.text }];
         return [];
       }).slice(-12);
