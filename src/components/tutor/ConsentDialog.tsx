@@ -26,7 +26,7 @@ export function ConsentDialog({ open, onAccept }: { open: boolean; onAccept: () 
                 <li>Tu historial se guarda <strong>solo localmente</strong>, en este navegador.</li>
                 <li>
                   Las preguntas técnicas protegidas y el contexto reciente se envían a <strong>OpenRouter y al proveedor del modelo elegido</strong> para obtener respuestas.
-                  Se exige una política de proveedor sin recopilación de datos; si no está disponible, la petición falla.
+                  El proveedor puede conservar esos datos y usarlos para entrenamiento según su propia política.
                 </li>
                 <li>
                   Correos, teléfonos y documentos de identidad se ocultan automáticamente.

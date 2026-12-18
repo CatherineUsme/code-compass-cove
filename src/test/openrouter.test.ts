@@ -70,7 +70,7 @@ describe("OpenRouter free chat rules", () => {
     expect(JSON.stringify(req)).not.toContain("ana@mail.com");
     expect(req.model).toBe(DEFAULT_MODEL);
     expect(req.models).toBeUndefined();
-    expect(req.provider).toEqual({ allowFallbacks: false, dataCollection: "deny", maxPrice: { prompt: "0", completion: "0", request: "0" } });
+    expect(req.provider).toEqual({ allowFallbacks: false, dataCollection: "allow", maxPrice: { prompt: "0", completion: "0", request: "0" } });
   });
   it("reports missing credentials and empty model responses honestly", async () => {
     expect((await answerWithOpenRouter(input, undefined)).error).toContain("OPENROUTER_API_KEY");
