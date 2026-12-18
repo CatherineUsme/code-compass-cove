@@ -36,7 +36,7 @@ export function providerError(error: unknown): string {
   const status = e?.statusCode ?? e?.status;
   if (status === 429 || status === 402) return "OpenRouter alcanzó un límite de uso o cuota. Intenta más tarde; no se usarán modelos de pago.";
   if (status === 401 || status === 403) return "OpenRouter rechazó la conexión. Revisa la API key y los permisos de tu cuenta.";
-  if (status === 404 || status === 503 || status === 502) return "El modelo gratuito no está disponible o no cumple la política de privacidad. Elige otro modelo gratuito o intenta más tarde.";
+  if (status === 404 || status === 503 || status === 502) return "El modelo gratuito no está disponible temporalmente. Elige otro modelo gratuito o intenta más tarde.";
   if (e?.name?.includes("Timeout") || e?.name === "AbortError") return "La conexión con OpenRouter tardó demasiado. Intenta nuevamente.";
   return "No se pudo conectar con OpenRouter. Comprueba tu conexión e intenta nuevamente. No se usó otro modelo.";
 }

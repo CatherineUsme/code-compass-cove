@@ -32,7 +32,7 @@ export interface Session {
 }
 
 const SESSIONS_KEY = "codementor.sessions.v1";
-const CONSENT_KEY = "codementor.consent.openrouter.v2";
+const CONSENT_KEY = "codementor.consent.openrouter.v3";
 
 export const newId = () => crypto.randomUUID();
 
